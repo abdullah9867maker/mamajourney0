@@ -1,0 +1,123 @@
+/* Per-scene layout. Stage is 1920 × 1080. */
+
+/* 1 · title */
+.title-head { top: 250px; width: 1250px; }
+.title-head .h1 { font-size: 128px; }
+.title-head .t2 { font-size: 132px; display: inline-block; margin-top: 4px; }
+.title-head .meta { margin-top: 46px; font: 500 22px/1.6 var(--mono); color: var(--mute); letter-spacing: .04em; }
+.team { position: absolute; left: 120px; top: 560px; width: 1000px; }
+.team .lab, .profile .lab, .delivery .lab, .ogtt .lab { font: 500 19px/1.3 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--acc); padding-bottom: 16px; }
+.team .rule { height: 2px; background: var(--acc); transform-origin: 0 50%; margin-bottom: 12px; }
+.team .row { display: grid; grid-template-columns: 440px 200px 1fr; align-items: baseline; padding: 16px 0; border-bottom: 1px solid rgba(245,238,233,.1); }
+.team .nm { font: 700 38px/1 var(--sans); letter-spacing: -.02em; }
+.team .id { font: 400 20px/1 var(--mono); color: var(--faint); }
+.team .pt { font: italic 400 34px/1 var(--serif); color: var(--rose); }
+
+/* 2 · overview */
+.profile { position: absolute; left: 120px; top: 350px; width: 640px; }
+.profile .age { display: flex; align-items: center; gap: 22px; margin: 6px 0 14px; }
+.profile .age .num { font-size: 190px; line-height: .85; color: var(--ink); }
+.profile .age .unit { font: italic 400 46px/1.05 var(--serif); color: var(--rose); }
+.profile ul, .delivery ul { list-style: none; padding: 0; margin: 0; }
+.profile li { font: 500 30px/1.35 var(--sans); margin-bottom: 8px; color: var(--ink); }
+.profile li b { color: var(--acc); }
+.delivery { position: absolute; left: 860px; top: 350px; width: 900px; }
+.delivery .wt { display: flex; align-items: baseline; gap: 12px; }
+.delivery .wt .num { font-size: 190px; line-height: .85; color: var(--coral); }
+.delivery .wt .unit { font: 700 64px/1 var(--sans); color: var(--coral); }
+.delivery .sub { font: italic 400 38px/1.2 var(--serif); color: var(--rose); margin: 14px 0 22px; }
+.chips { display: flex; gap: 14px; flex-wrap: wrap; }
+.chips span { font: 600 25px/1 var(--sans); padding: 14px 20px; border-radius: 999px; border: 1.5px solid var(--red); color: #ffd9d6; background: rgba(255,84,104,.1); }
+.timeline { position: absolute; left: 120px; top: 790px; overflow: visible; }
+.timeline .axis { stroke: rgba(245,238,233,.45); stroke-width: 2; fill: none; }
+.timeline .ticks path { stroke: rgba(245,238,233,.3); stroke-width: 1.5; }
+.timeline .ticks text { fill: rgba(245,238,233,.4); font: 400 15px var(--mono); text-anchor: middle; }
+.timeline .mk circle { fill: #070509; stroke: var(--rose); stroke-width: 3; }
+.timeline .mk path { stroke: var(--rose); stroke-width: 1.5; fill: none; }
+.timeline .mk text { fill: var(--ink); font: 600 24px var(--sans); text-anchor: middle; }
+.timeline .hot circle { fill: var(--coral); stroke: var(--coral); }
+.timeline .hot text { fill: var(--coral); }
+
+/* 3 · mechanism */
+.barrier { opacity: 0; }
+.legend { position: absolute; left: 860px; top: 318px; font: 500 17px var(--mono); letter-spacing: .08em; opacity: 0; }
+.legend .g { color: var(--amber); margin-right: 24px; }
+.legend .i { color: var(--teal); }
+.cols.four { grid-template-columns: repeat(4, 1fr); gap: 48px; top: 640px; }
+.steps .n { font: 800 64px/1 var(--sans); color: var(--acc); opacity: .9; margin-bottom: 10px; letter-spacing: -.03em; }
+.steps li { font-size: 28px; }
+.foot.risk { font: 500 26px/1.4 var(--sans); color: var(--ink); bottom: 70px; }
+.foot.risk .lab2 { font: 500 18px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--acc); margin-right: 16px; }
+.foot.risk .src { margin-left: 12px; }
+
+/* 4 · clinical picture */
+.ogtt { position: absolute; left: 120px; top: 330px; width: 840px; }
+.ogtt svg { display: block; overflow: visible; }
+.ogtt .grid path { stroke: rgba(245,238,233,.12); stroke-width: 1; }
+.ogtt .grid text { fill: rgba(245,238,233,.42); font: 400 15px var(--mono); text-anchor: end; }
+.ogtt .thr { stroke: var(--teal); stroke-width: 3; stroke-dasharray: 10 9; fill: none; }
+.ogtt .case { stroke: var(--coral); stroke-width: 5; fill: none; }
+.ogtt .thr-pts circle { fill: #070509; stroke: var(--teal); stroke-width: 3; }
+.ogtt .case-pts circle { fill: var(--coral); }
+.ogtt .vals text { font: 800 30px var(--sans); text-anchor: middle; }
+.ogtt .thr-vals text { fill: var(--teal); font-size: 24px; font-weight: 600; }
+.ogtt .case-vals text { fill: var(--coral); font-size: 36px; }
+.ogtt .xl text { fill: var(--mute); font: 500 20px var(--mono); text-anchor: middle; }
+.ogtt .key { font: 500 17px var(--mono); margin-top: 6px; }
+.ogtt .key .k-case { color: var(--coral); margin-right: 26px; }
+.ogtt .key .k-thr { color: var(--teal); }
+.ogtt .cap1 { font: italic 400 34px/1.2 var(--serif); color: var(--rose); margin-top: 16px; }
+.cols.two { grid-template-columns: repeat(2, 1fr); left: 1050px; right: 120px; top: 380px; gap: 48px; }
+
+/* key-value numbers */
+.kv { display: flex; align-items: center; gap: 18px; margin: 20px 0 4px; }
+.kv .v { font: 800 76px/1 var(--sans); letter-spacing: -.04em; font-variant-numeric: tabular-nums; min-width: 1px; color: var(--ink); }
+.kv .v.red { color: var(--red); }
+.kv .k { font: 500 19px/1.3 var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
+.kv .k i { font: italic 400 26px/1.2 var(--serif); text-transform: none; letter-spacing: 0; color: var(--teal); }
+.col ul.tight { margin-top: 18px; }
+.col ul.tight li { font-size: 25px; margin-bottom: 10px; }
+
+/* calculations */
+.calc .eq { font: 500 27px/1.35 var(--mono); margin: 0 0 14px; color: var(--ink); letter-spacing: -.01em; }
+.calc .eq b { color: var(--acc); font-weight: 700; }
+.calc .eq b.red { color: var(--red); }
+.calc .eq.m { color: var(--mute); font: italic 400 29px/1.25 var(--serif); letter-spacing: 0; }
+.calc .col .rule { margin-bottom: 26px; }
+
+/* nursing plans */
+.plan .cols { top: 360px; }
+.kicker.narrow { letter-spacing: .1em; }
+.plan .kv .v { font-size: 68px; }
+.gauge { display: block; margin: 26px 0 6px; overflow: visible; }
+.gauge .track { stroke: rgba(245,238,233,.18); stroke-width: 10; stroke-linecap: round; fill: none; }
+.gauge .good { stroke: rgba(98,217,200,.45); stroke-width: 10; stroke-linecap: round; fill: none; }
+.gauge .tk path { stroke: rgba(245,238,233,.5); stroke-width: 2; }
+.gauge .tl { fill: var(--mute); font: 500 16px var(--mono); text-anchor: middle; }
+.gauge .tl.goal { fill: var(--teal); }
+.gauge .marker circle { fill: var(--red); stroke: #070509; stroke-width: 3; }
+.gauge .marker .mv { fill: var(--red); font: 800 30px var(--sans); text-anchor: middle; }
+
+/* 16 · mama journey: QR centre sits where the dot QR forms (cloud x 420, y 10, scale 280) */
+.mama-head { position: absolute; left: 120px; top: 250px; width: 900px; }
+.mama-head .kicker { margin-bottom: 26px; }
+.mama-head .h1 { font-size: 150px; color: var(--rose); }
+.mama-head .h1 .serif { color: var(--ink); }
+.mama-head .ar { font: 700 96px/1.3 var(--arabic); color: var(--ink); margin: 6px 0 40px; text-align: left; }
+.mama-head .scan { font: 500 34px/1.35 var(--sans); color: var(--ink); }
+.mama-head .ar2 { font: 500 34px/1.5 var(--arabic); color: var(--mute); text-align: left; }
+.mama-head .url { font: 500 26px/1 var(--mono); color: var(--coral); margin-top: 34px; letter-spacing: .01em; }
+.qrcard { position: absolute; left: 1056px; top: 226px; width: 648px; height: 648px; padding: 44px; background: #fff; border-radius: 34px; box-shadow: 0 40px 120px rgba(0,0,0,.55), 0 0 90px rgba(247,178,173,.18); }
+.qrcard img { display: block; width: 560px; height: 560px; }
+
+/* 17 · references */
+#s-refs .h2 { display: inline-block; }
+#s-refs .pg { display: inline-block; font-size: 74px; color: var(--rose); margin-left: 22px; }
+.refs { position: absolute; left: 120px; top: 330px; width: 1280px; margin: 0; padding: 0; list-style: none; }
+.refs li { font: 400 23px/1.42 var(--sans); color: var(--ink); margin: 0 0 22px; padding-left: 46px; text-indent: -46px; }
+.refs li i { color: var(--rose); }
+
+/* 18 · thank you */
+.thanks { position: absolute; left: 120px; top: 330px; }
+.thanks .h1 { font-size: 200px; }
+.thanks .q { font-size: 72px; color: var(--rose); margin: 18px 0 40px; }

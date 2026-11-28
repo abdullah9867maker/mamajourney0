@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Presenter · GDM with Macrosomia</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  html, body { overflow: hidden; background: #0b090d; cursor: default; user-select: none; }
+  body { display: grid; grid-template-rows: 64px 1fr 76px; height: 100vh; font-family: var(--sans); }
+  .bar { display: flex; align-items: center; gap: 28px; padding: 0 22px; border-bottom: 1px solid rgba(255,255,255,.08); font: 500 17px var(--mono); color: var(--mute); white-space: nowrap; overflow: hidden; }
+  .bar b { color: var(--ink); font-weight: 700; }
+  .bar .title { color: var(--ink); font: 600 19px var(--sans); overflow: hidden; text-overflow: ellipsis; }
+  .bar .beat { color: var(--coral); }
+  .bar .sp { flex: 1; }
+  .bar .timer { font: 800 30px var(--sans); color: var(--ink); font-variant-numeric: tabular-nums; }
+  .bar .clock { font-size: 20px; }
+  main { display: grid; grid-template-columns: 61fr 39fr; gap: 18px; padding: 16px 18px 0; min-height: 0; }
+  .left, .right { display: flex; flex-direction: column; min-height: 0; gap: 10px; }
+  .lab { font: 500 13px var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); display: flex; justify-content: space-between; }
+  .lab span:last-child { color: var(--teal); letter-spacing: .04em; text-transform: none; }
+  .frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
+  .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .frame .blankmark { position: absolute; left: 10px; top: 10px; padding: 5px 10px; border-radius: 6px; background: #fff; color: #000; font: 700 12px var(--mono); display: none; }
+  .prog { height: 6px; background: rgba(255,255,255,.08); border-radius: 3px; overflow: hidden; }
+  .prog i { display: block; height: 100%; width: 0; background: var(--coral); transition: width .4s; }
+  .notes { flex: 1; min-height: 0; overflow: auto; background: #141016; border-radius: 10px; padding: 20px 24px; font: 500 30px/1.42 var(--sans); color: var(--ink); }
+  .notes .who { color: var(--coral); }
+  .pfoot { display: flex; align-items: center; gap: 12px; padding: 0 18px; border-top: 1px solid rgba(255,255,255,.08); }
+  button { font: 600 18px var(--sans); color: var(--ink); background: #1c161f; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 12px 22px; cursor: pointer; }
+  button:hover { background: #2a2030; }
+  button.next { background: var(--coral); color: #1a0806; border-color: var(--coral); min-width: 160px; }
+  .pfoot .sp { flex: 1; }
+  .status { font: 13px var(--mono); color: var(--mute); }
+  .status.bad { color: var(--red); }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <span>click <b id="clickN">–</b> / <b id="clickT">–</b></span>
+    <span>page <b id="pageN">–</b></span>
+    <span class="title" id="pageTitle">Waiting for the show…</span>
+    <span class="beat" id="beatName"></span>
+    <span class="sp"></span>
+    <span class="clock" id="clock"></span>
+    <span class="timer" id="timer">00:00</span>
+  </div>
+  <main>
+    <div class="left">
+      <div class="lab"><span>Now · what the audience sees</span><span id="nowName"></span></div>
+      <div class="frame"><iframe id="mirror" src="index.html?mode=mirror" tabindex="-1"></iframe><div class="blankmark" id="blankmark">BLANK</div></div>
+      <div class="prog"><i id="prog"></i></div>
+    </div>
+    <div class="right">
+      <div class="lab"><span>Next click</span><span id="nextName"></span></div>
+      <div class="frame"><iframe id="preview" src="index.html?mode=preview" tabindex="-1"></iframe></div>
+      <div class="notes" id="notes">Open this window from the show by pressing <b>P</b>. If you opened it by itself, close it, go to the show and press P.</div>
+    </div>
+  </main>
+  <div class="pfoot">
+    <button id="bBack">← Back</button>
+    <button id="bNext" class="next">Next →</button>
+    <button id="bBlack">Black</button>
+    <button id="bReset">Reset timer</button>
+    <button id="bSmaller" title="Smaller notes">A−</button>
+    <button id="bBigger" title="Bigger notes">A+</button>
+    <span class="sp"></span>
+    <span class="status" id="status">Connecting…</span>
+  </div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var show = window.opener || null, meta = null, cur = 0, blank = null, lastSeen = 0, timerStart = null, fontPx = 30;
+  var mirror = $('mirror'), preview = $('preview');
+
+  function post(w, msg) { if (!w) return; msg.deck = 1; try { w.postMessage(msg, '*'); } catch (e) { } }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+
+  // say hello every few seconds so the link recovers if the show is reloaded
+  function hello() { if (show && !show.closed) post(show, { type: 'hello' }); }
+  hello(); setInterval(hello, 2000);
+
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || typeof d !== 'object' || !d.deck) return;
+    if (d.type === 'ready') {
+      if (e.source === mirror.contentWindow) post(mirror.contentWindow, { type: 'goto', i: cur, animate: false });
+      if (e.source === preview.contentWindow && meta) post(preview.contentWindow, { type: 'goto', i: Math.min(cur + 1, meta.beats.length - 1), animate: false });
+      return;
+    }
+    if (e.source !== show && show) return;
+    lastSeen = Date.now();
+    if (d.type === 'meta') { meta = d; render(); }
+    if (d.type === 'state') {
+      var prev = cur; cur = d.cur; blank = d.blank;
+      var animate = d.how === 'next' || d.how === 'back';
+      if (!timerStart && cur > 0 && d.how === 'next') timerStart = Date.now();
+      post(mirror.contentWindow, { type: 'goto', i: cur, animate: animate });
+      if (meta) post(preview.contentWindow, { type: 'goto', i: Math.min(cur + 1, meta.beats.length - 1), animate: false });
+      render();
+    }
+  });
+
+  function render() {
+    if (!meta) return;
+    var b = meta.beats[cur], total = meta.beats.length - 1, sc = meta.scenes[b.scene], nx = meta.beats[cur + 1];
+    $('clickN').textContent = cur; $('clickT').textContent = total;
+    $('pageN').textContent = b.scene ? pad(b.scene) : '–';
+    $('pageTitle').textContent = sc.title;
+    $('beatName').textContent = b.name;
+    $('nowName').textContent = b.name;
+    $('nextName').textContent = nx ? nx.name + (nx.scene !== b.scene ? '  ·  new page: ' + meta.scenes[nx.scene].title : '') : 'end of the show';
+    $('notes').innerHTML = esc(b.notes || '(no notes for this click)').replace(/^\[([^\]]+)\]/, '<span class="who">[$1]</span>');
+    $('prog').style.width = (total ? cur / total * 100 : 0) + '%';
+    $('blankmark').style.display = blank ? 'block' : 'none';
+    $('blankmark').textContent = blank === 'white' ? 'WHITE SCREEN' : 'BLACK SCREEN';
+  }
+
+  function tick() {
+    var d = new Date();
+    $('clock').textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    var s = timerStart ? Math.floor((Date.now() - timerStart) / 1000) : 0;
+    $('timer').textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+    var st = $('status');
+    if (!show) { st.textContent = 'Not linked: open this window from the show with P'; st.className = 'status bad'; }
+    else if (show.closed) { st.textContent = 'The show window was closed'; st.className = 'status bad'; }
+    else if (Date.now() - lastSeen > 6000) { st.textContent = 'Waiting for the show…'; st.className = 'status bad'; }
+    else { st.textContent = 'Linked to the show'; st.className = 'status'; }
+  }
+  setInterval(tick, 500); tick();
+
+  function cmd(c) { post(show, { type: 'cmd', cmd: c }); }
+  $('bNext').onclick = function () { cmd('next'); };
+  $('bBack').onclick = function () { cmd('back'); };
+  $('bBlack').onclick = function () { cmd('black'); };
+  $('bReset').onclick = function () { timerStart = null; tick(); };
+  $('bBigger').onclick = function () { fontPx = Math.min(56, fontPx + 3); $('notes').style.fontSize = fontPx + 'px'; };
+  $('bSmaller').onclick = function () { fontPx = Math.max(16, fontPx - 3); $('notes').style.fontSize = fontPx + 'px'; };
+
+  // the clicker works in this window too
+  window.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    var k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'n', 'N', 'Enter'].indexOf(k) >= 0) { e.preventDefault(); cmd('next'); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].indexOf(k) >= 0) { e.preventDefault(); cmd('back'); }
+    else if (k === 'b' || k === 'B' || k === '.') cmd('black');
+    else if (k === 'w' || k === 'W' || k === ',') cmd('white');
+    else if (k === 'F5') e.preventDefault();
+  });
+})();
+</script>
+</body>
+</html>

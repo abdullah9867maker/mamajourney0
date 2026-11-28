@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GDM with Macrosomia · NURS 231</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/scenes.css">
+</head>
+<body>
+<div id="stage">
+  <div id="bggrad"></div>
+  <canvas id="cloud" width="1920" height="1080"></canvas>
+
+  <!-- ============ 1 · TITLE ============ -->
+  <section class="scene" id="s-title">
+    <div class="head title-head">
+      <div class="kicker">Case 2 · NURS 231</div>
+      <h1 class="h1"><span class="t1">Gestational Diabetes Mellitus</span><br><span class="serif t2">with Macrosomia</span></h1>
+      <div class="meta">
+        <div class="m1">Sulaiman AlRajhi University · College of Nursing</div>
+        <div class="m2">Dr Heba Ahmed Osman · First Semester 2026/2027</div>
+      </div>
+    </div>
+    <div class="team">
+      <div class="lab">Presentation team</div>
+      <div class="rule"></div>
+      <div class="row"><span class="nm">Rakan Alsuwaida</span><span class="id">241110164</span><span class="pt">Introduction &amp; Part 1</span></div>
+      <div class="row"><span class="nm">Abdulelah Aljohani</span><span class="id">241110046</span><span class="pt">Part 2</span></div>
+      <div class="row"><span class="nm">Meshari Alshahrani</span><span class="id">241110153</span><span class="pt">Part 3</span></div>
+      <div class="row"><span class="nm">Abdullah Alsalamah</span><span class="id">241110156</span><span class="pt">Parts 4 &amp; 5</span></div>
+    </div>
+  </section>
+
+  <!-- ============ 2 · CASE OVERVIEW ============ -->
+  <section class="scene" id="s-overview">
+    <div class="head">
+      <div class="kicker">Case overview <span class="tag">Illustrative teaching composite</span></div>
+      <h2 class="h2">One case, <span class="serif">from diagnosis to birth</span></h2>
+    </div>
+    <div class="profile">
+      <div class="lab">Profile</div>
+      <div class="age"><span class="num" data-to="34">34</span><span class="unit">-year-old<br>Saudi woman</span></div>
+      <ul>
+        <li><b>G4P3</b> · previous <b>4200 g</b> infant</li>
+        <li>Family history of type 2 diabetes</li>
+        <li>82 kg · 158 cm</li>
+      </ul>
+    </div>
+    <div class="delivery">
+      <div class="lab">38 weeks · delivery</div>
+      <div class="wt"><span class="num" data-to="4480" data-comma="1">4,480</span><span class="unit">g</span></div>
+      <div class="sub">male infant · induction at 38 weeks</div>
+      <div class="chips"><span>Shoulder dystocia</span><span>Uterine atony</span><span>Newborn hypoglycemia</span></div>
+    </div>
+    <svg class="timeline" viewBox="0 0 1680 230" width="1680" height="230">
+      <path class="axis draw" pathLength="1" d="M0 120 H1680"/>
+      <g class="ticks"></g>
+      <g class="mk mk26"><circle cx="210" cy="120" r="11"/><path class="draw" pathLength="1" d="M210 106 V40"/><text x="210" y="28">26 wk · Diagnosis</text></g>
+      <g class="mk mk29"><circle cx="525" cy="120" r="11"/><path class="draw" pathLength="1" d="M525 134 V190"/><text x="525" y="216">29 wk · Insulin started</text></g>
+      <g class="mk mk35"><circle cx="1155" cy="120" r="11"/><path class="draw" pathLength="1" d="M1155 106 V40"/><text x="1275" y="28" style="text-anchor:end">~35 wk · Self-reduced insulin while fasting (Ramadan)</text></g>
+      <g class="mk mk38 hot"><circle cx="1470" cy="120" r="14"/><path class="draw" pathLength="1" d="M1470 136 V190"/><text x="1470" y="216">38 wk · Induction</text></g>
+    </svg>
+  </section>
+
+  <!-- ============ 3 · MECHANISM ============ -->
+  <section class="scene" id="s-mech" style="--acc: var(--amber)">
+    <div class="head">
+      <div class="kicker">Part 1 · Condition analysis</div>
+      <h2 class="h2">How maternal glucose <span class="serif">affects the newborn</span></h2>
+    </div>
+    <canvas class="fx barrier" width="1180" height="250" style="left:120px; top:352px"></canvas>
+    <div class="legend"><span class="g">● glucose</span><span class="i">● maternal insulin</span></div>
+    <div class="cols four steps">
+      <div class="col"><div class="n">01</div><div class="lab">Placental hormones</div><div class="rule"></div><ul><li class="plain">Insulin resistance rises. Beta-cell compensation is inadequate.</li></ul></div>
+      <div class="col"><div class="n">02</div><div class="lab">Maternal hyperglycemia</div><div class="rule"></div><ul><li class="plain">Glucose crosses the placenta; maternal insulin does not.</li></ul></div>
+      <div class="col"><div class="n">03</div><div class="lab">Fetal hyperinsulinemia</div><div class="rule"></div><ul><li class="plain">Insulin promotes excessive truncal growth and macrosomia.</li></ul></div>
+      <div class="col"><div class="n">04</div><div class="lab">After birth</div><div class="rule"></div><ul><li class="plain">Maternal glucose stops, but infant insulin remains high: <b>hypoglycemia</b>.</li></ul></div>
+    </div>
+    <div class="foot risk"><span class="lab2">Risk factors</span> obesity · age &gt;30 · multiparity · family history · previous macrosomic baby <span class="src">(Murray et al., 2023; ACOG, 2020)</span></div>
+  </section>
+
+  <!-- ============ 4 · CLINICAL PICTURE ============ -->
+  <section class="scene" id="s-picture" style="--acc: var(--amber)">
+    <div class="head">
+      <div class="kicker">Part 1 · Clinical picture</div>
+      <h2 class="h2">Diagnosis and <span class="serif">potential complications</span></h2>
+    </div>
+    <div class="ogtt">
+      <div class="lab">75-g OGTT · case vs threshold (mg/dL)</div>
+      <svg viewBox="0 0 820 470" width="820" height="470">
+        <g class="grid"></g>
+        <path class="thr draw" pathLength="1" d="M120 293 L400 117 L680 170"/>
+        <path class="case draw" pathLength="1" d="M120 274 L400 85 L680 145"/>
+        <g class="pts thr-pts"><circle cx="120" cy="293" r="8"/><circle cx="400" cy="117" r="8"/><circle cx="680" cy="170" r="8"/></g>
+        <g class="pts case-pts"><circle cx="120" cy="274" r="10"/><circle cx="400" cy="85" r="10"/><circle cx="680" cy="145" r="10"/></g>
+        <g class="vals thr-vals"><text x="120" y="330">92</text><text x="400" y="154">180</text><text x="680" y="207">153</text></g>
+        <g class="vals case-vals"><text x="120" y="252" data-to="101">101</text><text x="400" y="62" data-to="196">196</text><text x="680" y="122" data-to="168">168</text></g>
+        <g class="xl"><text x="120" y="452">Fasting</text><text x="400" y="452">1 hour</text><text x="680" y="452">2 hours</text></g>
+      </svg>
+      <div class="key"><span class="k-case">— case</span><span class="k-thr">- - threshold</span></div>
+      <div class="cap1">One value at or above threshold diagnoses GDM. Screen at 24–28 weeks.</div>
+    </div>
+    <div class="cols two comp">
+      <div class="col"><div class="lab">Mother</div><div class="rule"></div><ul><li>Preeclampsia</li><li>Operative delivery</li><li>Postpartum hemorrhage</li><li>Future type 2 diabetes</li></ul></div>
+      <div class="col"><div class="lab">Fetus and newborn</div><div class="rule"></div><ul><li>Macrosomia and shoulder dystocia</li><li>Birth trauma / asphyxia</li><li>Hypoglycemia</li><li>Respiratory distress</li><li>Polycythemia / jaundice</li></ul></div>
+    </div>
+    <div class="foot"><div class="src">Often asymptomatic. Macrosomia: &gt;4000 or &gt;4500 g. LGA: &gt;90th centile. (ADA PPC, 2026a; ACOG, 2018, 2020)</div></div>
+  </section>
+
+  <!-- ============ 5 · CLINICAL DATA ============ -->
+  <section class="scene" id="s-data" style="--acc: var(--teal)">
+    <div class="head">
+      <div class="kicker">Part 2 · Clinical data</div>
+      <h2 class="h2">Interpreting the <span class="serif">clinical findings</span></h2>
+    </div>
+    <div class="cols">
+      <div class="col"><div class="lab">Maternal glucose</div><div class="rule"></div>
+        <div class="kv"><span class="v num red" data-to="118">118</span><span class="k">fasting mg/dL<br><i>target &lt;95</i></span></div>
+        <div class="kv"><span class="v num red" data-to="172">172</span><span class="k">1-hour mg/dL<br><i>target &lt;140</i></span></div>
+        <div class="kv"><span class="v num red" data-to="6.4" data-dec="1" data-post="%">6.4%</span><span class="k">HbA1c<br><i>target &lt;6%</i></span></div>
+        <ul class="tight"><li>Urine glucose 2+, ketones 1+</li><li>Hb 10.6 g/dL: mild anemia</li><li>BP 128/82, protein negative</li></ul>
+      </div>
+      <div class="col"><div class="lab">Fetal assessment</div><div class="rule"></div>
+        <div class="kv"><span class="v num" data-to="4350" data-comma="1">4,350</span><span class="k">EFW g<br><i>AC &gt;97th centile</i></span></div>
+        <ul class="tight"><li>Fundal height <b>42 cm</b> at 38 wk</li><li>AFI <b>26 cm</b>: polyhydramnios</li><li>NST: 140 bpm, moderate variability, accelerations, no decelerations</li></ul>
+      </div>
+      <div class="col"><div class="lab">Clinical judgment</div><div class="rule"></div>
+        <ul><li>Poor A2GDM control supported delivery at 38 weeks.</li><li>Reassuring NST does not remove dystocia risk.</li><li>EFW &lt;4500 g: discuss delivery options.</li><li>PPH and symptomatic newborn hypoglycemia require urgent care.</li></ul>
+      </div>
+    </div>
+    <div class="foot"><div class="src">ADA PPC (2026b); ACOG (2018, 2020). A single normal BP does not exclude later hypertensive disease.</div></div>
+  </section>
+
+  <!-- ============ 6 · MATERNAL CALCULATIONS ============ -->
+  <section class="scene" id="s-calc1" style="--acc: var(--teal)">
+    <div class="head">
+      <div class="kicker">Part 2 · Show the working</div>
+      <h2 class="h2">Maternal <span class="serif">calculations</span></h2>
+    </div>
+    <div class="cols calc">
+      <div class="col"><div class="lab">Dates</div><div class="rule"></div>
+        <div class="eq">LMP: 15 June 2025</div>
+        <div class="eq m">+7 days −3 months +1 year</div>
+        <div class="eq">EDD: <b>22 March 2026</b></div>
+        <div class="eq">Admission 8 March:</div>
+        <div class="eq">266 ÷ 7 = <b>38 weeks</b></div>
+      </div>
+      <div class="col"><div class="lab">BMI and weight gain</div><div class="rule"></div>
+        <div class="eq">82 ÷ 1.58² = <b>32.8 kg/m²</b></div>
+        <div class="eq m">Obesity class I</div>
+        <div class="eq">Weight gain: 93 − 82 = <b>11 kg</b></div>
+        <div class="eq m">Above the report’s 5–9 kg range</div>
+      </div>
+      <div class="col"><div class="lab">Insulin dose</div><div class="rule"></div>
+        <div class="eq">89 kg × 0.8 = 71.2 ≈ <b>71 U/day</b></div>
+        <div class="eq">Morning: NPH 31 + regular 16</div>
+        <div class="eq">Evening: regular 12 before dinner + NPH 12 at bedtime</div>
+        <div class="eq m">Case-specific prescribed regimen</div>
+      </div>
+    </div>
+    <div class="foot"><div class="src">Murray et al. (2023); ACOG (2018). Individualize insulin to glucose pattern and orders.</div></div>
+  </section>
+
+  <!-- ============ 7 · EMERGENCY & NEWBORN CALCULATIONS ============ -->
+  <section class="scene" id="s-calc2" style="--acc: var(--teal)">
+    <div class="head">
+      <div class="kicker">Part 2 · Assessment and response</div>
+      <h2 class="h2">Emergency and <span class="serif">newborn calculations</span></h2>
+    </div>
+    <div class="cols calc">
+      <div class="col"><div class="lab">Apgar and IV glucose</div><div class="rule"></div>
+        <div class="eq">Apgar: 2+1+1+1+1 = <b>6</b> at 1 min</div>
+        <div class="eq">2+2+2+2+1 = <b>9</b> at 5 min</div>
+        <div class="eq">D10W: 2 × 4.48 = 8.96 ≈ <b>9 mL</b> bolus</div>
+        <div class="eq">80 × 4.48 ÷ 24 = <b>14.9 mL/h</b></div>
+        <div class="eq">GIR: (10 × 80) ÷ 144 = <b>5.6</b> mg/kg/min</div>
+      </div>
+      <div class="col"><div class="lab">Blood loss and shock index</div><div class="rule"></div>
+        <div class="eq">QBL: (820 − 270) + 500 = <b>1050 mL</b></div>
+        <div class="eq">Shock index: 114/98 = <b class="red">1.16</b> in PPH</div>
+        <div class="eq">92/112 = <b>0.82</b> after treatment</div>
+        <div class="eq">MAP: (128 + 2×82)/3 = <b>97.3</b></div>
+        <div class="eq">During PPH: (98 + 2×60)/3 = <b class="red">72.7</b> mmHg</div>
+      </div>
+      <div class="col"><div class="lab">Fluid balance and meaning</div><div class="rule"></div>
+        <div class="eq">Intake: 1200 + 500 = <b>1700 mL</b></div>
+        <div class="eq">Urine: 640/8 = <b>80 mL/h</b></div>
+        <div class="eq">Balance: <b>+1060 mL</b></div>
+        <div class="eq m">(excludes hemorrhage)</div>
+        <div class="eq m">Falling shock index and adequate urine suggest improving perfusion.</div>
+      </div>
+    </div>
+    <div class="foot"><div class="src">Adamkin (2011); ACOG (2017); Le Bas et al. (2014). Apgar alone does not determine resuscitation actions.</div></div>
+  </section>
+
+  <!-- ============ 8 · PLAN: MATERNAL GLUCOSE ============ -->
+  <section class="scene plan" id="s-plan1" style="--acc: var(--rose)">
+    <div class="head">
+      <div class="kicker narrow">Part 3 · Assessment, diagnosis, planning, implementation, evaluation</div>
+      <h2 class="h2">Nursing plan: <span class="serif">maternal glucose</span></h2>
+    </div>
+    <svg class="loop"><path class="a1 draw" pathLength="1" d="M645 401 H689"/><path class="a2 draw" pathLength="1" d="M1227 401 H1271"/><path class="ret draw" pathLength="1" d="M1700 350 C1700 324 1680 318 1650 318 L590 318 C562 318 560 326 560 344"/><polygon class="head-arrow h1a" points="689,395 699,401 689,407"/><polygon class="head-arrow h2a" points="1271,395 1281,401 1271,407"/><polygon class="head-arrow h3a" points="554,344 560,354 566,344"/></svg>
+    <div class="cols">
+      <div class="col"><div class="lab">Diagnosis / goal</div><div class="rule"></div><ul>
+        <li class="plain">Risk for unstable blood glucose related to insulin resistance, inconsistent insulin use and fasting.</li>
+        <li class="plain"><b>Goal:</b> labor glucose within protocol range; no glucose &lt;70 mg/dL during 72 h postpartum.</li></ul></div>
+      <div class="col"><div class="lab">Interventions + rationale</div><div class="rule"></div><ul>
+        <li>Hourly glucose detects rapid changes.</li>
+        <li>IV insulin/dextrose per orders controls labor glucose.</li>
+        <li>Stop insulin after placental delivery per orders; monitor 24–72 h as resistance falls.</li>
+        <li>Keep fast glucose available and teach symptoms for early treatment.</li>
+        <li class="plain src">(ADA PPC, 2026b)</li></ul></div>
+      <div class="col"><div class="lab">Evaluation</div><div class="rule"></div>
+        <div class="kv"><span class="v num"><span data-to="84">84</span>–<span data-to="108">108</span></span><span class="k">mg/dL<br><i>labor</i></span></div>
+        <div class="kv"><span class="v num"><span data-to="86">86</span>–<span data-to="92">92</span></span><span class="k">mg/dL fasting<br><i>postpartum, off insulin</i></span></div>
+        <div class="ok"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Reported goals met</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9 · PLAN: BIRTH INJURY ============ -->
+  <section class="scene plan" id="s-plan2" style="--acc: var(--rose)">
+    <div class="head">
+      <div class="kicker narrow">Part 3 · Assessment, diagnosis, planning, implementation, evaluation</div>
+      <h2 class="h2">Nursing plan: <span class="serif">birth injury</span></h2>
+    </div>
+    <svg class="loop"><path class="a1 draw" pathLength="1" d="M645 401 H689"/><path class="a2 draw" pathLength="1" d="M1227 401 H1271"/><path class="ret draw" pathLength="1" d="M1700 350 C1700 324 1680 318 1650 318 L590 318 C562 318 560 326 560 344"/><polygon class="head-arrow h1a" points="689,395 699,401 689,407"/><polygon class="head-arrow h2a" points="1271,395 1281,401 1271,407"/><polygon class="head-arrow h3a" points="554,344 560,354 566,344"/></svg>
+    <div class="cols">
+      <div class="col"><div class="lab">Diagnosis / goal</div><div class="rule"></div><ul>
+        <li class="plain">Risk for injury related to macrosomia and polyhydramnios.</li>
+        <li class="plain"><b>Goal:</b> shoulders delivered with first-line maneuvers; no permanent injury.</li></ul></div>
+      <div class="col"><div class="lab">Team actions</div><div class="rule"></div><ul class="tight">
+        <li>Discuss risks and obtain consent.</li>
+        <li>Alert obstetric, anesthesia and neonatal teams to shorten response time.</li>
+        <li>Empty bladder before birth.</li>
+        <li>Call for help; time the event.</li>
+        <li><b>McRoberts</b> and <b>suprapubic pressure</b> relieve impaction.</li>
+        <li><b>No fundal pressure:</b> worsens impaction.</li>
+        <li>Document maneuvers and times.</li>
+        <li class="plain src">(ACOG, 2020)</li></ul></div>
+      <div class="col"><div class="lab">Evaluation</div><div class="rule"></div>
+        <div class="kv"><span class="v num" data-to="60">60</span><span class="k">seconds<br><i>to delivery</i></span></div>
+        <ul class="tight"><li>Second-degree tear repaired.</li><li>Both newborn arms move symmetrically.</li><li>Continue examination for birth injury.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10 · PLAN: FLUID VOLUME DEFICIT ============ -->
+  <section class="scene plan" id="s-plan3" style="--acc: var(--rose)">
+    <div class="head">
+      <div class="kicker narrow">Part 3 · Assessment, diagnosis, planning, implementation, evaluation</div>
+      <h2 class="h2">Nursing plan: <span class="serif">fluid volume deficit</span></h2>
+    </div>
+    <svg class="loop"><path class="a1 draw" pathLength="1" d="M645 401 H689"/><path class="a2 draw" pathLength="1" d="M1227 401 H1271"/><path class="ret draw" pathLength="1" d="M1700 350 C1700 324 1680 318 1650 318 L590 318 C562 318 560 326 560 344"/><polygon class="head-arrow h1a" points="689,395 699,401 689,407"/><polygon class="head-arrow h2a" points="1271,395 1281,401 1271,407"/><polygon class="head-arrow h3a" points="554,344 560,354 566,344"/></svg>
+    <div class="cols">
+      <div class="col"><div class="lab">Actual diagnosis</div><div class="rule"></div>
+        <ul><li class="plain">Deficient fluid volume from uterine atony, evidenced by:</li></ul>
+        <div class="metrics"><div class="metric"><div class="v red"><span data-to="1050">1050</span></div><div class="k">QBL mL</div></div><div class="metric"><div class="v red"><span data-to="114">114</span></div><div class="k">HR</div></div><div class="metric"><div class="v red">98/60</div><div class="k">BP</div></div><div class="metric"><div class="v red"><span data-to="1.16" data-dec="2">1.16</span></div><div class="k">Shock index</div></div></div>
+        <ul><li class="plain"><b>Within 1 h:</b> firm fundus; HR &lt;100; SBP ≥100; SI ≤0.9; urine ≥30 mL/h.</li></ul>
+      </div>
+      <div class="col"><div class="lab">Immediate interventions</div><div class="rule"></div><ul class="tight">
+        <li>Massage fundus and empty bladder to improve uterine contraction.</li>
+        <li>Activate PPH protocol; oxytocin and IV crystalloid per orders restore tone and volume.</li>
+        <li>Weigh blood loss and check vital signs every 15 min to detect ongoing loss.</li>
+        <li>CBC/crossmatch prepares further treatment.</li>
+        <li>Hourly urine assesses renal perfusion.</li>
+        <li class="plain src">(ACOG, 2017)</li></ul></div>
+      <div class="col"><div class="lab">Evaluation</div><div class="rule"></div>
+        <svg class="gauge" viewBox="0 0 520 120" width="520" height="120">
+          <path class="track" d="M10 60 H510"/>
+          <path class="good" d="M10 60 H232"/>
+          <g class="tk"><path d="M10 50 V70"/><path d="M232 46 V74"/><path d="M510 50 V70"/></g>
+          <text class="tl" x="10" y="100">0.5</text><text class="tl goal" x="232" y="100">goal ≤0.9</text><text class="tl" x="510" y="100">1.4</text>
+          <g class="marker"><circle cx="0" cy="60" r="13"/><text class="mv" x="0" y="34">1.16</text></g>
+        </svg>
+        <div class="metrics"><div class="metric"><div class="v">Firm</div><div class="k">Fundus</div></div><div class="metric"><div class="v">92</div><div class="k">HR</div></div><div class="metric"><div class="v">112/70</div><div class="k">BP</div></div><div class="metric"><div class="v">80</div><div class="k">Urine mL/h</div></div></div>
+        <div class="ok"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Goals met</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11 · PLAN: NEWBORN GLUCOSE ============ -->
+  <section class="scene plan" id="s-plan4" style="--acc: var(--rose)">
+    <div class="head">
+      <div class="kicker narrow">Part 3 · Assessment, diagnosis, planning, implementation, evaluation</div>
+      <h2 class="h2">Nursing plan: <span class="serif">newborn glucose</span></h2>
+    </div>
+    <svg class="loop"><path class="a1 draw" pathLength="1" d="M645 401 H689"/><path class="a2 draw" pathLength="1" d="M1227 401 H1271"/><path class="ret draw" pathLength="1" d="M1700 350 C1700 324 1680 318 1650 318 L590 318 C562 318 560 326 560 344"/><polygon class="head-arrow h1a" points="689,395 699,401 689,407"/><polygon class="head-arrow h2a" points="1271,395 1281,401 1271,407"/><polygon class="head-arrow h3a" points="554,344 560,354 566,344"/></svg>
+    <div class="cols">
+      <div class="col"><div class="lab">Diagnosis / goals</div><div class="rule"></div><ul>
+        <li class="plain">Risk for unstable glucose + actual symptomatic hypoglycemia.</li>
+        <li>Prefeed ≥45 mg/dL</li><li>No jitteriness</li><li>IV off within 24 h</li></ul></div>
+      <div class="col"><div class="lab">Interventions</div><div class="rule"></div><ul class="tight">
+        <li>Warmth reduces glucose consumption.</li>
+        <li>Breastfeed within 1 h, then every 2–3 h to supply glucose.</li>
+        <li>Check glucose 30 min after first feed, then prefeed for ≥12 h.</li>
+        <li>For symptomatic episode: ordered D10W bolus 9 mL, then 14.9 mL/h; recheck in 30 min.</li>
+        <li>Assess IV site, Moro symmetry and clavicles.</li>
+        <li class="plain src">(Adamkin, 2011)</li></ul></div>
+      <div class="col"><div class="lab">Evaluation</div><div class="rule"></div>
+        <div class="kv"><span class="v num" data-to="52">52</span><span class="k">mg/dL<br><i>after bolus</i></span></div>
+        <div class="kv"><span class="v num"><span data-to="48">48</span>–<span data-to="60">60</span></span><span class="k">mg/dL<br><i>prefeed</i></span></div>
+        <ul class="tight"><li>IV discontinued at 24 h</li><li>Jitteriness resolved; Moro symmetric</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12 · CULTURAL CARE ============ -->
+  <section class="scene" id="s-culture" style="--acc: var(--gold)">
+    <div class="head">
+      <div class="kicker">Part 3 · Saudi family context</div>
+      <h2 class="h2">Culturally <span class="serif">sensitive care</span></h2>
+    </div>
+    <div class="cols">
+      <div class="col"><div class="lab">Consent and privacy</div><div class="rule"></div><ul>
+        <li>As male nursing students, introduce ourselves and ask permission.</li>
+        <li>Use draping and private spaces.</li>
+        <li>Offer a female colleague for intimate care.</li>
+        <li>Respect the mother’s informed choices.</li></ul></div>
+      <div class="col"><div class="lab">Family and communication</div><div class="rule"></div><ul>
+        <li>Use clear Arabic and teach-back.</li>
+        <li>Include husband and family cook with the patient’s consent.</li>
+        <li>Address guilt and insulin fears without blame.</li>
+        <li>Adapt meals to the household.</li></ul></div>
+      <div class="col"><div class="lab">Faith and care</div><div class="rule"></div><ul>
+        <li>Discuss fasting risk in insulin-treated pregnancy.</li>
+        <li>Offer a religious counselor if requested.</li>
+        <li>Accommodate adhan and safe rituals.</li>
+        <li><b>Never delay feeding or glucose treatment.</b></li></ul></div>
+    </div>
+    <div class="foot"><div class="src">Hassanein et al. (2022); ADA PPC (2026b).</div></div>
+  </section>
+
+  <!-- ============ 13 · PHARMACOLOGY ============ -->
+  <section class="scene" id="s-pharm" style="--acc: var(--teal)">
+    <div class="head">
+      <div class="kicker">Part 4 · Pharmacology</div>
+      <h2 class="h2">Key medicines and <span class="serif">nursing safety</span></h2>
+    </div>
+    <div class="cols small drug">
+      <div class="col"><div class="lab">Insulin</div><div class="rule"></div><ul>
+        <li><b>Action:</b> lowers blood glucose.</li>
+        <li><b>Case:</b> 71 U/day SC split; IV regular insulin in labor per protocol.</li>
+        <li>Double-check, clear before cloudy, regular 30 min before meals.</li>
+        <li><b>Risks:</b> hypoglycemia, lipohypertrophy.</li>
+        <li><b>Rescue:</b> 15 g carbohydrate if able to swallow; prescribed glucagon 1 mg IM/SC or IV dextrose if unable.</li></ul></div>
+      <div class="col"><div class="lab">Oxytocin</div><div class="rule"></div><ul>
+        <li><b>Action:</b> contracts uterus.</li>
+        <li><b>Induction:</b> low-dose IV per protocol. <b>PPH:</b> 10 U IM or ordered IV infusion.</li>
+        <li>Use pump; no rapid IV push.</li>
+        <li>Monitor contractions, FHR, fundal tone and bleeding.</li>
+        <li><b>Risks:</b> tachysystole, hypotension, water intoxication.</li>
+        <li>No antidote: stop infusion and escalate adverse response.</li></ul></div>
+      <div class="col"><div class="lab">Neonatal D10W</div><div class="rule"></div><ul>
+        <li><b>Action:</b> supplies glucose.</li>
+        <li><b>Case:</b> ≈9 mL IV bolus, then 14.9 mL/h; GIR 5.6.</li>
+        <li>Pump; glucose recheck after 30 min; inspect IV site.</li>
+        <li>Wean gradually.</li>
+        <li><b>Risks:</b> hyperglycemia and rebound hypoglycemia.</li>
+        <li>No specific antidote.</li></ul></div>
+    </div>
+    <div class="foot"><div class="src">ADA PPC (2026b); ACOG (2017); Adamkin (2011). Case doses require prescribed institutional protocols.</div></div>
+  </section>
+
+  <!-- ============ 14 · NUTRITION & FAMILY TEACHING ============ -->
+  <section class="scene" id="s-teach" style="--acc: var(--teal)">
+    <div class="head">
+      <div class="kicker">Part 4 · What, how and evaluation</div>
+      <h2 class="h2">Nutrition and <span class="serif">family teaching</span></h2>
+    </div>
+    <div class="cols small">
+      <div class="col"><div class="lab">Food and activity</div><div class="rule"></div><ul>
+        <li><b>Dietitian:</b> ≥175 g carbohydrate, 71 g protein and 28 g fiber/day.</li>
+        <li>3 meals + 2–3 snacks, including bedtime.</li>
+        <li>Smaller rice portions, vegetables, lean protein; avoid sweet drinks.</li>
+        <li>Moderate activity: ≥150 min/week if appropriate.</li>
+        <li>Family demonstrates a one-day menu.</li></ul></div>
+      <div class="col"><div class="lab">Practical skills</div><div class="rule"></div><ul>
+        <li>Demonstrate meter, Arabic log and insulin injection/storage.</li>
+        <li><b>Targets:</b> fasting &lt;95; 1-hour &lt;140 mg/dL.</li>
+        <li>Teach rule of 15 and glucagon.</li>
+        <li>Evaluate with return demonstration and teach-back.</li>
+        <li>Parents explain feeding schedule and 3 hypoglycemia signs.</li></ul></div>
+      <div class="col"><div class="lab">Follow-up</div><div class="rule"></div><ul>
+        <li>75-g OGTT at <b>4–12 weeks</b> postpartum.</li>
+        <li>Screen for diabetes every <b>1–3 years</b>.</li>
+        <li>Book the appointment before discharge.</li>
+        <li>Teach-back confirms understanding.</li>
+        <li>Support breastfeeding and gradual postpartum weight loss.</li></ul></div>
+    </div>
+    <div class="foot"><div class="src">ADA PPC (2026b); Hassanein et al. (2022). Include the family only with the patient’s consent.</div></div>
+  </section>
+
+  <!-- ============ 15 · PROFESSIONAL VALUES ============ -->
+  <section class="scene" id="s-values" style="--acc: var(--gold)">
+    <div class="head">
+      <div class="kicker">Part 5 · Professional values</div>
+      <h2 class="h2">Reflection, outcomes <span class="serif">and learning</span></h2>
+    </div>
+    <div class="cols small">
+      <div class="col"><div class="lab">Accountability and evidence</div><div class="rule"></div><ul>
+        <li>Independent insulin checks and time-linked glucose records.</li>
+        <li>Quantify blood loss; record dystocia maneuvers and times.</li>
+        <li>Distinguish poor glucose control from fetal size alone when discussing early delivery.</li></ul></div>
+      <div class="col"><div class="lab">Teamwork and development</div><div class="rule"></div><ul>
+        <li>Obstetrics, diabetes team, dietitian, anesthesia and neonatology.</li>
+        <li>Use SBAR and closed-loop communication.</li>
+        <li>Plan shoulder dystocia / PPH simulations and NRP training before internship.</li>
+        <li>Provide respectful care as male nurses.</li></ul></div>
+      <div class="col"><div class="lab">Reported outcomes</div><div class="rule"></div><ul>
+        <li><b>Maternal glucose:</b> 84–108 in labor; 86–92 fasting postpartum.</li>
+        <li><b>PPH:</b> firm fundus, HR 92, BP 112/70, SI 0.82.</li>
+        <li><b>Newborn:</b> glucose 48–60 before feeds; IV stopped by 24 h.</li>
+        <li>Postpartum prevention remains essential.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============ 16 · MAMA JOURNEY ============ -->
+  <section class="scene" id="s-mama" style="--acc: var(--rose)">
+    <div class="mama-head">
+      <div class="kicker">Mama Journey · website</div>
+      <h1 class="h1">Mama <span class="serif">Journey</span></h1>
+      <div class="ar" lang="ar" dir="rtl">رحلة الأم</div>
+      <div class="scan">Scan the code to try the website</div>
+      <div class="scan ar2" lang="ar" dir="rtl">امسح الرمز وجرّب الموقع</div>
+      <div class="url">abdullah9867maker.github.io/mamajourney</div>
+    </div>
+    <div class="qrcard"><img src="assets/images/mama-qr.png" alt="QR code for the Mama Journey website"></div>
+  </section>
+
+  <!-- ============ 17 · REFERENCES ============ -->
+  <section class="scene" id="s-refs" style="--acc: var(--rose)">
+    <div class="head">
+      <div class="kicker">Sources from the report · APA 7</div>
+      <h2 class="h2">References</h2><span class="serif pg">(1/3)</span>
+    </div>
+    <ol class="refs r1">
+      <li>Adamkin, D. H., &amp; Committee on Fetus and Newborn. (2011). Postnatal glucose homeostasis in late-preterm and term infants. <i>Pediatrics, 127</i>(3), 575–579. https://doi.org/10.1542/peds.2010-3851</li>
+      <li>Al-Rifai, R. H., Abdo, N. M., Paulo, M. S., Saha, S., &amp; Ahmed, L. A. (2021). Prevalence of gestational diabetes mellitus in the Middle East and North Africa, 2000–2019: A systematic review, meta-analysis, and meta-regression. <i>Frontiers in Endocrinology, 12</i>, Article 668447. https://doi.org/10.3389/fendo.2021.668447</li>
+      <li>American College of Obstetricians and Gynecologists. (2017). Practice Bulletin No. 183: Postpartum hemorrhage. <i>Obstetrics &amp; Gynecology, 130</i>(4), e168–e186. https://doi.org/10.1097/AOG.0000000000002351</li>
+      <li>American College of Obstetricians and Gynecologists. (2018). ACOG Practice Bulletin No. 190: Gestational diabetes mellitus. <i>Obstetrics &amp; Gynecology, 131</i>(2), e49–e64. https://doi.org/10.1097/AOG.0000000000002501</li>
+    </ol>
+    <ol class="refs r2">
+      <li>American College of Obstetricians and Gynecologists. (2020). Macrosomia: ACOG Practice Bulletin, Number 216. <i>Obstetrics &amp; Gynecology, 135</i>(1), e18–e35. https://doi.org/10.1097/AOG.0000000000003606</li>
+      <li>American Diabetes Association Professional Practice Committee for Diabetes. (2026a). 2. Diagnosis and classification of diabetes: Standards of Care in Diabetes—2026. <i>Diabetes Care, 49</i>(Suppl. 1), S27–S49. https://doi.org/10.2337/dc26-S002</li>
+      <li>American Diabetes Association Professional Practice Committee for Diabetes. (2026b). 15. Management of diabetes in pregnancy: Standards of Care in Diabetes—2026. <i>Diabetes Care, 49</i>(Suppl. 1), S321–S338. https://doi.org/10.2337/dc26-S015</li>
+      <li>Hassanein, M., Afandi, B., Ahmedani, M. Y., Alamoudi, R. M., Alawadi, F., Bajaj, H. S., Basit, A., Bennakhi, A., El Sayed, A. A., Hamdy, O., Hanif, W., Jabbar, A., Kleinebreil, L., Lessan, N., Shaltout, I., Wan Bebakar, W. M., Abdelgadir, E., Abdo, S., Al Ozairi, E., . . . Binte Zainudin, S. (2022). Diabetes and Ramadan: Practical guidelines 2021. <i>Diabetes Research and Clinical Practice, 185</i>, Article 109185. https://doi.org/10.1016/j.diabres.2021.109185</li>
+    </ol>
+    <ol class="refs r3">
+      <li>Le Bas, A., Chandraharan, E., Addei, A., &amp; Arulkumaran, S. (2014). Use of the “obstetric shock index” as an adjunct in identifying significant blood loss in patients with massive postpartum hemorrhage. <i>International Journal of Gynecology &amp; Obstetrics, 124</i>(3), 253–255. https://doi.org/10.1016/j.ijgo.2013.08.020</li>
+      <li>Metzger, B. E., Lowe, L. P., Dyer, A. R., Trimble, E. R., Chaovarindr, U., Coustan, D. R., Hadden, D. R., McCance, D. R., Hod, M., McIntyre, H. D., Oats, J. J., Persson, B., Rogers, M. S., &amp; Sacks, D. A. (2008). Hyperglycemia and adverse pregnancy outcomes. <i>The New England Journal of Medicine, 358</i>(19), 1991–2002. https://doi.org/10.1056/NEJMoa0707943</li>
+      <li>Murray, S. S., McKinney, E. S., Holub, K. S., Jones, R., &amp; Scheffer, K. L. (2023). <i>Foundations of maternal-newborn and women’s health nursing</i> (8th ed.). Elsevier.</li>
+      <li>Wahabi, H., Fayed, A., Aleyeidi, N., &amp; Esmaeil, S. (2024). Epidemiology of macrosomia in Saudi Arabia: An analysis of 12,045 pregnancies from the Riyadh Mother and Baby Multicenter Cohort Study (RAHMA) database. <i>Healthcare, 12</i>(24), Article 2514. https://doi.org/10.3390/healthcare12242514</li>
+      <li>Wahabi, H., Fayed, A., Esmaeil, S., Mamdouh, H., &amp; Kotb, R. (2017). Prevalence and complications of pregestational and gestational diabetes in Saudi women: Analysis from Riyadh Mother and Baby Cohort Study (RAHMA). <i>BioMed Research International, 2017</i>, Article 6878263. https://doi.org/10.1155/2017/6878263</li>
+    </ol>
+  </section>
+
+  <!-- ============ 18 · THANK YOU ============ -->
+  <section class="scene" id="s-thanks">
+    <div class="thanks">
+      <h1 class="h1">Thank you</h1>
+      <div class="q serif">Questions &amp; discussion</div>
+      <div class="kicker">NURS 231</div>
+    </div>
+  </section>
+
+  <div id="grain"></div>
+  <div id="vignette"></div>
+  <div id="pagenum"></div>
+  <div id="progress"><i></i></div>
+</div>
+
+<!-- overlays (outside the stage so they stay readable on any screen) -->
+<div id="flash"></div>
+<div id="blank"></div>
+<div id="keytest"></div>
+<div id="loader"><div><i></i>Loading</div></div>
+<div id="help"><div class="inner">
+  <h2>Controls</h2>
+  <p>A presentation clicker works like a keyboard, so every button below also works on your clicker. Press D to see what your clicker's buttons send.</p>
+  <table>
+    <tr><td>→ ↓ PageDown Space N Enter · left-click</td><td>Next click</td></tr>
+    <tr><td>← ↑ PageUp Backspace · right-click</td><td>Back</td></tr>
+    <tr><td>F or F5</td><td>Full screen on / off</td></tr>
+    <tr><td>B or .</td><td>Black screen (next press brings the picture back)</td></tr>
+    <tr><td>W or ,</td><td>White screen</td></tr>
+    <tr><td>P</td><td>Open the presenter view (notes, timer, next click)</td></tr>
+    <tr><td>G or O</td><td>Overview of every click</td></tr>
+    <tr><td>number, then Enter</td><td>Jump to that page (for example 7 Enter)</td></tr>
+    <tr><td>Home / End</td><td>First / last click</td></tr>
+    <tr><td>H or ?</td><td>This help</td></tr>
+    <tr><td>D</td><td>Key tester on / off</td></tr>
+    <tr><td>L</td><td>Progress line on / off</td></tr>
+    <tr><td>Esc</td><td>Close any overlay</td></tr>
+  </table>
+  <p style="margin-top:20px">Keys pressed with Ctrl, Alt or Cmd are ignored. Add <b>?lite</b> to the address for weak laptops.</p>
+</div></div>
+<div id="overview"><div class="inner">
+  <h2>Overview</h2>
+  <div class="hint">Arrows or clicker: move · Enter or Space: jump · Esc: close · Run tools/make-thumbnails to refresh pictures</div>
+  <div id="ov-grid"></div>
+</div></div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="assets/thumbs/thumbs.js" onerror="void 0"></script>
+<script src="js/engine.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/scenes-part3.js"></script>
+<script src="js/scenes-part45.js"></script>
+<script src="js/deck.js"></script>
+</body>
+</html>
